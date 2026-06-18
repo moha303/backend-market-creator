@@ -1,0 +1,209 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.imagespace {
+  grid-column: 1 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.imagespace img {
+  width: 70%;
+  max-width: 1000px;
+  animation: floatImage 3s ease-in-out infinite;
+}
+
+@keyframes floatImage {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.logsign {
+  grid-column: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  padding: 2rem;
+}
+
+.register, .log {
+  width: 100%;
+  max-width: 450px;
+}
+.register div, .log div {
+  margin-bottom: 1rem;
+}
+.register label, .log label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+}
+.register input,
+.log input,
+.register select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.register input:focus,
+.log input:focus,
+.register select:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+}
+.register input:hover,
+.log input:hover,
+.register select:hover {
+  border-color: #ffd700;
+}
+.register select {
+  cursor: pointer;
+  background: white;
+}
+.register div:nth-child(7),
+.log div:nth-child(3) {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.register a,
+.log a {
+  color: #1e3c72;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.register a:hover,
+.log a:hover {
+  color: #ffd700;
+}
+.register div:last-child,
+.log div:last-child {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.register button,
+.log button {
+  flex: 1;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.register button[type="submit"],
+.log button[type="submit"] {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+}
+
+.register button[type="submit"]:hover,
+.log button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+}
+
+/* Reset/Cancel Button */
+.register button[type="reset"],
+.log button[type="reset"] {
+  background: #f5f5f5;
+  color: #666;
+  border: 2px solid #e0e0e0;
+}
+
+.register button[type="reset"]:hover,
+.log button[type="reset"]:hover {
+  background: #e0e0e0;
+  transform: translateY(-2px);
+  border-color: #ffd700;
+  transition: 1;
+  position: absolute;
+}
+
+/* Button Active Effect */
+.register button:active,
+.log button:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  
+  .imagespace {
+    display: none;
+  }
+  
+  .logsign {
+    grid-column: 1 / 2;
+    padding: 1.5rem;
+  }
+  
+  .register, .log {
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .logsign {
+    padding: 1rem;
+  }
+  
+  .register input,
+  .log input,
+  .register select {
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+  }
+  
+  .register button,
+  .log button {
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .register label,
+  .log label {
+    font-size: 0.85rem;
+  }
+  
+  .register div:last-child,
+  .log div:last-child {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+}

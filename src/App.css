@@ -1,38 +1,295 @@
-.App {
-  text-align: center;
+/* Navbar Styles */
+#headline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0 ;
+  z-index: 1000;
+  flex-wrap: wrap;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Logo Styles */
+#roy {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+#roy:hover {
+  transform: scale(1.05);
+}
+
+#roy span {
+  color: #ffd700;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* Navigation Menu - NavLink Styles */
+#headline ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+#headline ul li {
+  position: relative;
+}
+
+#headline ul li NavLink,
+#headline ul li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 8px 0;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+/* Hover Effect for all NavLinks */
+#headline ul li NavLink:hover,
+#headline ul li a:hover {
+  color: #ffd700;
+  transform: translateY(-2px);
+}
+
+/* Active link styling - NO BORDER */
+#headline ul li NavLink.active,
+#headline ul li a.active {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* REMOVED the border completely */
+#headline ul li NavLink.active::after,
+#headline ul li a.active::after {
+  display: none;
+}
+
+/* Special styling for ABOUT link (with bor id) - NO BORDER */
+
+
+/* REMOVED the border from ABOUT link */
+#bor::after {
+  display: none;
+}
+
+/* Sign In Button */
+.logbt {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  padding: 8px 24px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.logbt NavLink,
+.logbt a {
+  text-decoration: none;
+  color: #1e3c72 !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+.logbt:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+}
+
+.logbt:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  #headline {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  #roy {
+    font-size: 1.5rem;
+  }
+
+  #headline ul {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #headline ul li NavLink,
+  #headline ul li a {
+    font-size: 0.85rem;
+  }
+
+  .logbt {
+    padding: 6px 20px;
+  }
+
+  .logbt NavLink,
+  .logbt a {
+    font-size: 0.85rem;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+@media screen and (max-width: 480px) {
+  #headline ul {
+    gap: 1rem;
+  }
+
+  #headline ul li NavLink,
+  #headline ul li a {
+    font-size: 0.75rem;
+  }
+
+  #roy {
+    font-size: 1.2rem;
+  }
+}
+
+/* Animation */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+#headline {
+  animation: slideDown 0.5s ease;
+}
+#usrpf{
   display: flex;
-  flex-direction: column;
+  list-style: none;
+  gap: 10rem;
+  margin: 0;
+  padding: 0;
+  align-items: center; 
+}
+.searchInput {
+  width:200%;
+  max-width: 300px;
+  min-width: 120px;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+.userProfile {
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+}
+
+.userAvatar {
+  height: clamp(40px,5vw,60px);
+  width: clamp(40px,5vw,60px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.userInfo span:first-child {
+  font-size: clamp(0.9rem,1.2vw,1.1rem);
+  font-weight: bold;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.userInfo span:last-child {
+  font-size: clamp(0.7rem,1vw,0.9rem);
+  color: #ddd;
+}
+.usrdet{
+  background-color:red ;
+   position:absolute;
+   left:85vw;
+   top:12vh;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.userProfile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.profileMenu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+
+  width: clamp(400px,5vw,10px);
+  padding: 15px;
+
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: 10px;
+
+  z-index: 1000;
+}
+
+.profileMenu p {
+  margin: 0;
+  color: black;
+  font-size: clamp(0.7rem,1vw,0.9rem);;
+  display: flex;
+  justify-content: space-between;
+  width:350px;
+}
+
+.profileMenu button {
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+@media (max-width:768px){
+  .userProfile{
+    gap:0.5rem;
   }
-  to {
-    transform: rotate(360deg);
+  .userInfo span:last-child{
+    display: none;
+  }
+  .profileMenu{
+    width: 250px;
+  }
+  .profileMenu p{
+    width: 200px;
   }
 }
